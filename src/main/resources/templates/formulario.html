@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Formulario</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #111;
+        }
+        form {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 600px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: -8px;
+            margin-bottom: 10px;
+        }
+        .boton {
+            background-color: #111;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .volver {
+            margin-left: 10px;
+            text-decoration: none;
+            color: #111;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 th:text="${titulo}"></h1>
+
+    <form th:action="@{/guardar}" th:object="${disenoEmpaque}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre del diseño</label>
+        <input type="text" th:field="*{nombreDiseno}">
+        <div class="error" th:if="${#fields.hasErrors('nombreDiseno')}" th:errors="*{nombreDiseno}"></div>
+
+        <label>Tipo de empaque</label>
+        <select th:field="*{tipoEmpaque}">
+            <option value="">Seleccione una opción</option>
+            <option value="Caja">Caja</option>
+            <option value="Bolsa">Bolsa</option>
+            <option value="Sobre">Sobre</option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('tipoEmpaque')}" th:errors="*{tipoEmpaque}"></div>
+
+        <label>Material</label>
+        <select th:field="*{material}">
+            <option value="">Seleccione una opción</option>
+            <option value="Carton">Cartón</option>
+            <option value="Kraft">Kraft</option>
+            <option value="Plastico">Plástico</option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('material')}" th:errors="*{material}"></div>
+
+        <label>Color principal</label>
+        <input type="text" th:field="*{colorPrincipal}">
+        <div class="error" th:if="${#fields.hasErrors('colorPrincipal')}" th:errors="*{colorPrincipal}"></div>
+
+        <label>Cantidad</label>
+        <input type="number" th:field="*{cantidad}">
+        <div class="error" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></div>
+
+        <label>Descripción</label>
+        <textarea rows="4" th:field="*{descripcion}"></textarea>
+        <div class="error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></div>
+
+        <button class="boton" type="submit">Guardar</button>
+        <a class="volver" th:href="@{/}">Volver</a>
+    </form>
+
+</body>
+</html>

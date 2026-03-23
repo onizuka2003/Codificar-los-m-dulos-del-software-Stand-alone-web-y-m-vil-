@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiet - Diseños de empaques</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #111;
+        }
+        .boton {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            background-color: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #222;
+            color: white;
+        }
+        a.accion {
+            text-decoration: none;
+            margin: 0 5px;
+            color: #111;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Quiet - Gestión de diseños de empaques</h1>
+
+    <a class="boton" th:href="@{/nuevo}">Registrar nuevo diseño</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre del diseño</th>
+                <th>Tipo de empaque</th>
+                <th>Material</th>
+                <th>Color principal</th>
+                <th>Cantidad</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="diseno : ${disenos}">
+                <td th:text="${diseno.id}"></td>
+                <td th:text="${diseno.nombreDiseno}"></td>
+                <td th:text="${diseno.tipoEmpaque}"></td>
+                <td th:text="${diseno.material}"></td>
+                <td th:text="${diseno.colorPrincipal}"></td>
+                <td th:text="${diseno.cantidad}"></td>
+                <td th:text="${diseno.descripcion}"></td>
+                <td>
+                    <a class="accion" th:href="@{/editar/{id}(id=${diseno.id})}">Editar</a>
+                    <a class="accion"
+                       th:href="@{/eliminar/{id}(id=${diseno.id})}"
+                       onclick="return confirm('¿Desea eliminar este diseño?')">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
